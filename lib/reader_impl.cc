@@ -182,6 +182,21 @@ reader_impl::~reader_impl() {
     print_results();
 }
 
+void reader_impl::restart_inventory()
+{
+    // Called while the top block is locked around a hardware retune.  Drop
+    // any partly generated command and resume at a full power-down boundary,
+    // so the Reader cannot remain IDLE waiting for a reply from the old RF
+    // frequency.
+    d_tx_buf.clear();
+    d_tx_pos = 0;
+    reader_state->status = RUNNING;
+    reader_state->gen2_logic_status = POWER_DOWN;
+    reader_state->gate_status = GATE_SEEK_RN16;
+    reader_state->decoder_status = DECODER_DECODE_RN16;
+    reader_state->reader_stats.cur_slot_number = 1;
+}
+
 void reader_impl::forecast(int noutput_items, gr_vector_int& ninput_items_required)
 {
     ninput_items_required[0] = 0;

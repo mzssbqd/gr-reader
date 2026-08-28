@@ -85,6 +85,7 @@ public:
                 int session_1);
     ~reader_impl();
 
+    void restart_inventory();
     void print_results();
     
     // Where all the action really happens

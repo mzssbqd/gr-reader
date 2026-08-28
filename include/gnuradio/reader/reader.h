@@ -42,6 +42,7 @@ public:
                      bool p_down = false,
                      int session_0 = 0,
                      int session_1 = 0);
+    virtual void restart_inventory() = 0;
     virtual void print_results() = 0;
 };
 

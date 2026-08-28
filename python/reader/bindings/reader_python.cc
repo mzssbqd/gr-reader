@@ -49,7 +49,9 @@ void bind_reader(py::module& m)
            py::arg("session_1") = 0,
            D(reader,make)
         )
-        
+
+        .def("restart_inventory", &reader::restart_inventory,
+            "Restart the Gen2 state machine at a power-down boundary.")
 
 
 
@@ -65,7 +67,6 @@ void bind_reader(py::module& m)
 
 
 }
-
 
 
 

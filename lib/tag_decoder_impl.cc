@@ -130,9 +130,9 @@ int tag_decoder_impl::general_work(int noutput_items,
 
             reader_state->reader_stats.cur_inventory_round += 1;
 
-            //if (P_DOWN == true)
-            //  reader_state->gen2_logic_status = POWER_DOWN;
-            //else
+            if (P_DOWN == true)
+                reader_state->gen2_logic_status = POWER_DOWN;
+            else
                 reader_state->gen2_logic_status = SEND_QUERY;
             }
             else
@@ -185,10 +185,10 @@ int tag_decoder_impl::general_work(int noutput_items,
                     reader_state->reader_stats.unique_tags_round.push_back(reader_state->reader_stats.tag_reads.size());
             
                     reader_state->reader_stats.cur_inventory_round+=1;
-                    //if (P_DOWN == true)
-                    //  reader_state->gen2_logic_status = POWER_DOWN;
-                    //else
-                    reader_state->gen2_logic_status = SEND_QUERY;
+                    if (P_DOWN == true)
+                        reader_state->gen2_logic_status = POWER_DOWN;
+                    else
+                        reader_state->gen2_logic_status = SEND_QUERY;
                 }
                 else
                 {
@@ -230,11 +230,10 @@ int tag_decoder_impl::general_work(int noutput_items,
                 {
                     reader_state->reader_stats.cur_slot_number = 1;
                     reader_state->reader_stats.cur_inventory_round+=1;
-                    //if (P_DOWN == true)
-                    //  reader_state->gen2_logic_status = POWER_DOWN;
-                    //else
-                    //  reader_state->gen2_logic_status = SEND_NAK_Q;
-                    reader_state->gen2_logic_status = SEND_QUERY;
+                    if (P_DOWN == true)
+                        reader_state->gen2_logic_status = POWER_DOWN;
+                    else
+                        reader_state->gen2_logic_status = SEND_QUERY;
                 }
                 else
                 {
@@ -248,6 +247,19 @@ int tag_decoder_impl::general_work(int noutput_items,
         else
         {
             GR_LOG_INFO(d_debug_logger, "EPC length mismatch");
+            if(reader_state->reader_stats.cur_slot_number > reader_state->reader_stats.max_slot_number)
+            {
+                reader_state->reader_stats.cur_slot_number = 1;
+                reader_state->reader_stats.cur_inventory_round += 1;
+                if (P_DOWN == true)
+                    reader_state->gen2_logic_status = POWER_DOWN;
+                else
+                    reader_state->gen2_logic_status = SEND_QUERY;
+            }
+            else
+            {
+                reader_state->gen2_logic_status = SEND_QUERY_REP;
+            }
         }
         consumed = reader_state->n_samples_to_ungate;
     }

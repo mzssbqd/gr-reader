@@ -43,6 +43,8 @@ public:
                      int session_0 = 0,
                      int session_1 = 0);
     virtual void restart_inventory() = 0;
+    virtual std::vector<long long> get_statistics() = 0;
+    virtual void set_final_summary_enabled(bool enabled) = 0;
     virtual void print_results() = 0;
 };
 

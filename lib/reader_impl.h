@@ -64,6 +64,7 @@ private:
 
     int d_num_sines;
     std::vector<float> d_freqs, d_amps;
+    bool d_final_summary_enabled;
     void gen_query_adjust_bits();
     void crc_append(std::vector<float> & q);
     void gen_query_bits();
@@ -86,6 +87,8 @@ public:
     ~reader_impl();
 
     void restart_inventory();
+    std::vector<long long> get_statistics();
+    void set_final_summary_enabled(bool enabled);
     void print_results();
     
     // Where all the action really happens

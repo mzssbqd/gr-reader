@@ -59,7 +59,8 @@ reader_impl::reader_impl(float sample_rate,
                     1 /* min inputs */, 1 /* max inputs */, sizeof(input_type)),
                 gr::io_signature::make(
                     1 /* min outputs */, 1 /*max outputs */, sizeof(output_type))),
-                    d_num_sines(num_sines), d_freqs(freqs), d_amps(amps)
+                    d_num_sines(num_sines), d_freqs(freqs), d_amps(amps),
+                    d_final_summary_enabled(true)
 {
     GR_LOG_INFO(d_logger, "block initialized");
     set_reader_config(fixed_q, max_num_queries, p_down, session_0, session_1);
@@ -179,7 +180,9 @@ reader_impl::reader_impl(float sample_rate,
  * Our virtual destructor.
  */
 reader_impl::~reader_impl() {
-    print_results();
+    if (d_final_summary_enabled) {
+        print_results();
+    }
 }
 
 void reader_impl::restart_inventory()
@@ -195,6 +198,19 @@ void reader_impl::restart_inventory()
     reader_state->gate_status = GATE_SEEK_RN16;
     reader_state->decoder_status = DECODER_DECODE_RN16;
     reader_state->reader_stats.cur_slot_number = 1;
+}
+
+std::vector<long long> reader_impl::get_statistics()
+{
+    return {
+        static_cast<long long>(reader_state->reader_stats.n_queries_sent),
+        static_cast<long long>(reader_state->reader_stats.n_epc_correct),
+    };
+}
+
+void reader_impl::set_final_summary_enabled(bool enabled)
+{
+    d_final_summary_enabled = enabled;
 }
 
 void reader_impl::forecast(int noutput_items, gr_vector_int& ninput_items_required)

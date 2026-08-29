@@ -53,6 +53,13 @@ void bind_reader(py::module& m)
         .def("restart_inventory", &reader::restart_inventory,
             "Restart the Gen2 state machine at a power-down boundary.")
 
+        .def("get_statistics", &reader::get_statistics,
+            "Return cumulative Query and CRC-valid EPC counts.")
+
+        .def("set_final_summary_enabled", &reader::set_final_summary_enabled,
+            py::arg("enabled"),
+            "Enable or disable the destructor's cumulative summary.")
+
 
 
 
@@ -67,7 +74,6 @@ void bind_reader(py::module& m)
 
 
 }
-
 
 
 

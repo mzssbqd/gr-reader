@@ -89,6 +89,7 @@ public:
     void restart_inventory(int successful_epcs_until_pause = 0);
     std::vector<long long> get_statistics();
     std::vector<long long> get_hop_status();
+    std::vector<long long> get_runtime_config();
     void set_final_summary_enabled(bool enabled);
     void print_results();
     

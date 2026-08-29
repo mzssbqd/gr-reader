@@ -221,6 +221,16 @@ std::vector<long long> reader_impl::get_hop_status()
     };
 }
 
+std::vector<long long> reader_impl::get_runtime_config()
+{
+    return {
+        static_cast<long long>(FIXED_Q),
+        static_cast<long long>(MAX_NUM_QUERIES),
+        static_cast<long long>(P_DOWN),
+        static_cast<long long>(reader_state->status),
+    };
+}
+
 void reader_impl::set_final_summary_enabled(bool enabled)
 {
     d_final_summary_enabled = enabled;

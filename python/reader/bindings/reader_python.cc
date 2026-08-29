@@ -14,7 +14,7 @@
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
 /* BINDTOOL_HEADER_FILE(reader.h)                                        */
-/* BINDTOOL_HEADER_FILE_HASH(0f89c58abf5b69e4a03a5e73ed8ae33b)                     */
+/* BINDTOOL_HEADER_FILE_HASH(15bdf0e8faf81de2b8af835b71521bd0)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>
@@ -60,6 +60,9 @@ void bind_reader(py::module& m)
         .def("get_hop_status", &reader::get_hop_status,
             "Return hop-enabled, hop-ready, and remaining-EPC counters.")
 
+        .def("get_runtime_config", &reader::get_runtime_config,
+            "Return fixed-Q, max-queries, power-down, and run-status values.")
+
         .def("set_final_summary_enabled", &reader::set_final_summary_enabled,
             py::arg("enabled"),
             "Enable or disable the destructor's cumulative summary.")
@@ -78,7 +81,6 @@ void bind_reader(py::module& m)
 
 
 }
-
 
 
 

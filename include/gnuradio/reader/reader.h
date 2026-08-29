@@ -42,6 +42,7 @@ public:
                      bool p_down = false,
                      int session_0 = 0,
                      int session_1 = 0);
+    virtual void pause_inventory() = 0;
     virtual void restart_inventory(int successful_epcs_until_pause = 0) = 0;
     virtual std::vector<long long> get_statistics() = 0;
     virtual std::vector<long long> get_hop_status() = 0;

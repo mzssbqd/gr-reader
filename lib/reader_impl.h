@@ -86,6 +86,7 @@ public:
                 int session_1);
     ~reader_impl();
 
+    void pause_inventory();
     void restart_inventory(int successful_epcs_until_pause = 0);
     std::vector<long long> get_statistics();
     std::vector<long long> get_hop_status();

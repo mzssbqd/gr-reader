@@ -14,7 +14,7 @@
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
 /* BINDTOOL_HEADER_FILE(reader.h)                                        */
-/* BINDTOOL_HEADER_FILE_HASH(15bdf0e8faf81de2b8af835b71521bd0)                     */
+/* BINDTOOL_HEADER_FILE_HASH(07b84dc16fb610e779284dfb14951922)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>
@@ -50,6 +50,9 @@ void bind_reader(py::module& m)
            D(reader,make)
         )
 
+        .def("pause_inventory", &reader::pause_inventory,
+            "Pause Gen2 inventory at a quiet command boundary.")
+
         .def("restart_inventory", &reader::restart_inventory,
             py::arg("successful_epcs_until_pause") = 0,
             "Restart Gen2 and optionally pause after N CRC-valid EPC replies.")
@@ -81,7 +84,5 @@ void bind_reader(py::module& m)
 
 
 }
-
-
 
 

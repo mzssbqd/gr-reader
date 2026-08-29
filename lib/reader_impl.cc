@@ -185,6 +185,19 @@ reader_impl::~reader_impl() {
     }
 }
 
+void reader_impl::pause_inventory()
+{
+    // The caller locks the top block before invoking this method.  Clear any
+    // partly generated command and keep the RF chain quiet until an explicit
+    // restart_inventory() after the retune/settling interval.
+    d_tx_buf.clear();
+    d_tx_pos = 0;
+    reader_state->gen2_logic_status = IDLE;
+    HOP_EPCS_REMAINING.store(0);
+    HOP_ENABLED.store(false);
+    HOP_READY.store(true);
+}
+
 void reader_impl::restart_inventory(int successful_epcs_until_pause)
 {
     // Called while the top block is locked around a hardware retune.  Drop

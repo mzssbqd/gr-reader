@@ -14,7 +14,7 @@
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
 /* BINDTOOL_HEADER_FILE(reader.h)                                        */
-/* BINDTOOL_HEADER_FILE_HASH(89ec9f94f88b902b03747b017a82b6c8)                     */
+/* BINDTOOL_HEADER_FILE_HASH(0f89c58abf5b69e4a03a5e73ed8ae33b)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>
@@ -51,10 +51,14 @@ void bind_reader(py::module& m)
         )
 
         .def("restart_inventory", &reader::restart_inventory,
-            "Restart the Gen2 state machine at a power-down boundary.")
+            py::arg("successful_epcs_until_pause") = 0,
+            "Restart Gen2 and optionally pause after N CRC-valid EPC replies.")
 
         .def("get_statistics", &reader::get_statistics,
             "Return cumulative Query and CRC-valid EPC counts.")
+
+        .def("get_hop_status", &reader::get_hop_status,
+            "Return hop-enabled, hop-ready, and remaining-EPC counters.")
 
         .def("set_final_summary_enabled", &reader::set_final_summary_enabled,
             py::arg("enabled"),
@@ -74,7 +78,6 @@ void bind_reader(py::module& m)
 
 
 }
-
 
 
 

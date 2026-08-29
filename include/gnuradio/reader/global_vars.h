@@ -15,6 +15,7 @@
 #include <sys/time.h>
 #include <math.h>
 #include <gnuradio/logger.h>
+#include <atomic>
 
 namespace gr {
 namespace reader {
@@ -50,6 +51,7 @@ namespace reader {
 
         std::vector<float> magn_squared_samples; // Gate 在开门期间记录的 |x[n]|^2 序列（Decoder 用于同步/符号周期微调）
         int n_samples_to_ungate;                 // 本次需要放行的样点数
+
     };
 
     // 配置
@@ -135,6 +137,11 @@ namespace reader {
 
     // Global variable
     extern READER_STATE * reader_state;
+    // EPC同步跳频控制。达到目标成功EPC数后，Reader停在IDLE，等待主机
+    // 完成三路USRP调谐并通过restart_inventory()开始下一个频点。
+    extern READER_API std::atomic<bool> HOP_ENABLED;
+    extern READER_API std::atomic<bool> HOP_READY;
+    extern READER_API std::atomic<int> HOP_EPCS_REMAINING;
     extern READER_API void initialize_reader_state();
     extern READER_API void set_reader_config(int fixed_q,
                                              int max_num_queries,

@@ -15,6 +15,9 @@ namespace reader {
     int MAX_NUM_QUERIES = 1000;
     bool P_DOWN = false;
     int SESSION[2] = {0, 0};
+    std::atomic<bool> HOP_ENABLED(false);
+    std::atomic<bool> HOP_READY(false);
+    std::atomic<int> HOP_EPCS_REMAINING(0);
 
     void set_reader_config(int fixed_q, int max_num_queries, bool p_down, int session_0, int session_1)
     {
@@ -50,6 +53,9 @@ namespace reader {
         reader_state-> gen2_logic_status = START;
         reader_state-> gate_status       = GATE_SEEK_RN16;
         reader_state-> decoder_status    = DECODER_DECODE_RN16;
+        HOP_ENABLED.store(false);
+        HOP_READY.store(false);
+        HOP_EPCS_REMAINING.store(0);
 
         reader_state-> reader_stats.max_slot_number = pow(2,FIXED_Q);
 

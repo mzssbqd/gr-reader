@@ -185,7 +185,7 @@ reader_impl::~reader_impl() {
     }
 }
 
-void reader_impl::restart_inventory()
+void reader_impl::restart_inventory(int successful_epcs_until_pause)
 {
     // Called while the top block is locked around a hardware retune.  Drop
     // any partly generated command and resume at a full power-down boundary,
@@ -198,6 +198,10 @@ void reader_impl::restart_inventory()
     reader_state->gate_status = GATE_SEEK_RN16;
     reader_state->decoder_status = DECODER_DECODE_RN16;
     reader_state->reader_stats.cur_slot_number = 1;
+    const int target = std::max(0, successful_epcs_until_pause);
+    HOP_EPCS_REMAINING.store(target);
+    HOP_READY.store(false);
+    HOP_ENABLED.store(target > 0);
 }
 
 std::vector<long long> reader_impl::get_statistics()
@@ -205,6 +209,15 @@ std::vector<long long> reader_impl::get_statistics()
     return {
         static_cast<long long>(reader_state->reader_stats.n_queries_sent),
         static_cast<long long>(reader_state->reader_stats.n_epc_correct),
+    };
+}
+
+std::vector<long long> reader_impl::get_hop_status()
+{
+    return {
+        static_cast<long long>(HOP_ENABLED.load()),
+        static_cast<long long>(HOP_READY.load()),
+        static_cast<long long>(HOP_EPCS_REMAINING.load()),
     };
 }
 

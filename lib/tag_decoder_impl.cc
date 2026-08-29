@@ -217,6 +217,19 @@ int tag_decoder_impl::general_work(int noutput_items,
                 if (!epc_hex.empty()) {
                     reader_state->reader_stats.tag_epc_hex[result] = epc_hex;
                 }
+
+                // EPC同步跳频模式：只在CRC正确的完整EPC后递减目标。
+                // 达到目标时覆盖前面选择的SEND_QUERY/SEND_QUERY_REP，停在
+                // IDLE安全边界，防止主机调谐前又发出下一条盘存命令。
+                if (HOP_ENABLED.load()) {
+                    const int previous = HOP_EPCS_REMAINING.fetch_sub(1);
+                    if (previous <= 1) {
+                        HOP_EPCS_REMAINING.store(0);
+                        HOP_ENABLED.store(false);
+                        HOP_READY.store(true);
+                        reader_state->gen2_logic_status = IDLE;
+                    }
+                }
             }
             else
             {
